@@ -1,0 +1,183 @@
+# ============================================
+# PROJET AI TRAVEL AVATAR - CAN 2025
+# ============================================
+
+# -------------------- Modèles IA (Trop volumineux pour GitHub) --------------------
+# Modèles PyTorch
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Embeddings et caches
+*.npz
+*.pkl
+*.pickle
+models/rag_embeddings.npz
+models/monuments.pt
+
+# Modèles ONNX
+*.onnx
+
+# Cache TTS/STT
+models/tts_cache/
+models/stt_cache/
+src/models/tts_cache/
+*.wav
+*.mp3
+*.ogg
+
+# -------------------- Python --------------------
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# PyCharm
+.idea/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# -------------------- Node.js / React --------------------
+# Dependencies
+node_modules/
+src/ui_moderne/node_modules/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cache
+.npm
+.eslintcache
+*.cache
+
+# -------------------- Données sensibles --------------------
+# Variables d'environnement
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Clés API et secrets
+secrets/
+*.key
+*.pem
+config/secrets.yaml
+
+# -------------------- Base de données et données volumineuses --------------------
+# Images de monuments (trop volumineuses)
+data/monuments/
+data/monuments/**/*.jpg
+data/monuments/**/*.jpeg
+data/monuments/**/*.png
+
+# Données temporaires
+data/temp/
+data/cache/
+
+# -------------------- OS et éditeurs --------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# -------------------- Logs et rapports --------------------
+# Logs application
+*.log
+logs/
+/tmp/
+/temp/
+
+# Coverage reports
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+
+# -------------------- Fichiers de test temporaires --------------------
+test.py
+debug_*.py
+temp_*.py
+scratch_*.py
+
+# -------------------- Build artifacts LaTeX --------------------
+# Rapport LaTeX temporaires
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+
+# Garder seulement le PDF final
+# rapport.pdf devrait être commité
+
+# -------------------- Fichiers de soumission temporaires --------------------
+# Brouillons et versions temporaires
+*_draft.*
+*_old.*
+*_backup.*
+
+# Archives zip (à créer uniquement pour soumission)
+*.zip
+*.tar.gz
+*.rar

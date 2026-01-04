@@ -1,0 +1,843 @@
+#root {
+  width: 100vw;
+  height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  /* CAN 2025 Morocco Theme - Green & Red gradient */
+  background: linear-gradient(135deg, #006233 0%, #004d25 50%, #002a14 100%);
+  color: #fff;
+}
+
+/* CAN 2025 Branding Header */
+.can-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(90deg, #c1272d 0%, #8b1e23 50%, #c1272d 100%);
+  border-bottom: 3px solid #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.can-header-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.can-logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.can-tagline {
+  font-size: 14px;
+  color: #ffd700;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Updated title with CAN 2025 styling */
+.app-title {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 13;
+  padding: 12px 18px;
+  border-radius: 16px;
+  /* Morocco red with gold accent */
+  background: linear-gradient(135deg, #c1272d 0%, #9e1f24 100%);
+  border: 2px solid #ffd700;
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(193, 39, 45, 0.3);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-title::before {
+  content: "🏆 CAN 2025 MOROCCO";
+  font-size: 11px;
+  color: #ffd700;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+/* CAN 2025 Badge */
+.can-badge {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  padding: 8px 24px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ffd700 0%, #f0c000 100%);
+  border: 2px solid #c1272d;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  font-size: 12px;
+  font-weight: 700;
+  color: #006233;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.canvas-wrapper {
+  position: absolute;
+  inset: 0;
+}
+
+.panel-wrapper {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  max-width: min(900px, calc(100% - 32px));
+  width: min(900px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  z-index: 12;
+  pointer-events: auto;
+  overflow: auto;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+/* Full width mode when avatar is disabled */
+.panel-wrapper.full-width {
+  left: 16px;
+  right: 16px;
+  max-width: 100%;
+  width: calc(100% - 32px);
+}
+
+.travel-ui {
+  background: rgba(6, 11, 26, 0.95);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  box-shadow: 0 28px 48px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 98, 51, 0.15);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(280px, 1fr);
+  grid-template-rows: auto auto;
+  gap: 18px;
+}
+
+.travel-ui section {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.travel-ui h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  color: #ffd700;
+}
+
+.right-column {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.chat-card {
+  grid-column: 1;
+min-height: 420px;
+  max-height: 820px;
+  display: flex;
+  flex-direction: column;
+}
+
+.map-card {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 0;
+}
+
+.upload-card {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.upload-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* CAN 2025 styled buttons */
+.upload-button {
+  background: linear-gradient(135deg, #c1272d, #a01e23);
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 20px;
+  border: 2px solid #ffd700;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(193, 39, 45, 0.4);
+}
+
+.upload-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(193, 39, 45, 0.6);
+  background: linear-gradient(135deg, #d42c33, #b82228);
+}
+
+.upload-status {
+  font-size: 13px;
+  color: #ffd700;
+}
+
+.upload-card input[type="file"] {
+  display: none;
+}
+
+.travel-text {
+  width: 100%;
+  min-height: 100px;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 10px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.travel-text:focus {
+  outline: none;
+  border-color: #ffd700;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.audio-card {
+  min-height: 120px;
+}
+
+.upload-card {
+  min-height: 140px;
+}
+
+.travel-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.travel-label {
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #ffd700;
+}
+
+.travel-label select {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  padding: 6px 8px;
+}
+
+.travel-label select:focus {
+  outline: none;
+  border-color: #ffd700;
+}
+
+.travel-card {
+  position: relative;
+  background: rgba(6, 11, 26, 0.9);
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.travel-button {
+  border: 2px solid #ffd700;
+  background: linear-gradient(135deg, #c1272d, #a01e23);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(193, 39, 45, 0.3);
+}
+
+.travel-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(193, 39, 45, 0.5);
+}
+
+/* Stop button - pulsing animation when avatar is speaking */
+.travel-button.stop-button {
+  background: linear-gradient(135deg, #ff4444, #cc0000);
+  border-color: #ffaaaa;
+  animation: pulse-stop 1.5s ease-in-out infinite;
+}
+
+.travel-button.stop-button:hover {
+  background: linear-gradient(135deg, #ff6666, #dd2222);
+  animation: none;
+}
+
+@keyframes pulse-stop {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(255, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(255, 68, 68, 0.8);
+  }
+}
+
+/* Location Status Indicator */
+.location-status {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.location-enabled {
+  display: inline-block;
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.location-disabled {
+  display: inline-block;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  cursor: help;
+}
+
+.location-prompt {
+  display: inline-block;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.1);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+/* Green variant for secondary actions */
+.travel-button.green {
+  background: linear-gradient(135deg, #006233, #004d25);
+  border-color: #ffd700;
+}
+
+.travel-button.green:hover {
+  background: linear-gradient(135deg, #007a40, #006233);
+}
+
+/* Mode Toggle Switch */
+.mode-toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: rgba(255, 215, 0, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 215, 0, 0.15);
+}
+
+.mode-toggle {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.mode-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.mode-toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, #666, #444);
+  transition: 0.3s;
+  border-radius: 26px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mode-toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.mode-toggle input:checked + .mode-toggle-slider {
+  background: linear-gradient(135deg, #006233, #004d25);
+}
+
+.mode-toggle input:checked + .mode-toggle-slider:before {
+  transform: translateX(24px);
+  background-color: #ffd700;
+}
+
+.mode-toggle-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.audio-status {
+  font-size: 12px;
+  color: #ffd700;
+}
+
+.media-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.media-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.media-block input {
+  width: 100%;
+  cursor: pointer;
+}
+
+.preview-name {
+  margin: 0;
+  font-size: 12px;
+  color: #ffd700;
+}
+
+.error-message {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #ffb5b5;
+}
+
+/* Chat Card with CAN 2025 styling */
+.chat-card {
+  max-height: 260px;
+}
+.chat-card header {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  color: #ffd700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-card header::before {
+  content: "⚽";
+  font-size: 14px;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.chat-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-row.assistant {
+  justify-content: flex-start;
+}
+
+.chat-row.user {
+  justify-content: flex-end;
+}
+
+.chat-message {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 14px;
+  padding: 8px 10px;
+  max-width: min(360px, 80%);
+  font-size: 13px;
+}
+
+/* User messages with Morocco green */
+.chat-row.user .chat-message {
+  background: linear-gradient(135deg, rgba(0, 98, 51, 0.9), rgba(0, 77, 37, 0.9));
+  border-color: rgba(255, 215, 0, 0.35);
+  border-bottom-right-radius: 6px;
+}
+
+/* Assistant messages with subtle gold accent */
+.chat-row.assistant .chat-message {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 215, 0, 0.14);
+  border-bottom-left-radius: 6px;
+}
+
+.chat-message span {
+  font-size: 10px;
+  color: #c4c4c4;
+  display: block;
+  margin-top: 4px;
+}
+
+.chat-row.user .chat-message span {
+  color: rgba(255, 215, 0, 0.78);
+  text-align: right;
+}
+
+.chat-media {
+  margin-top: 6px;
+  max-width: 140px;
+}
+
+.chat-media img {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  object-fit: cover;
+}
+
+.chat-audio {
+  width: 120px;
+  outline: none;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.preview img {
+  width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.map-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.map-card h3::before {
+  content: "📍";
+  margin-right: 6px;
+}
+
+.map-context {
+  margin: 0;
+  font-size: 12px;
+  color: #ffd700;
+}
+
+.map-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 68px;
+}
+
+.map-day {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  background: rgba(0, 98, 51, 0.2);
+  font-size: 12px;
+}
+
+.map-day strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 2px;
+  color: #ffd700;
+}
+
+.map-day span {
+  font-size: 12px;
+  color: #c8d6ff;
+}
+
+.leaflet-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.leaflet-wrapper .leaflet-container {
+  border-radius: 12px;
+}
+
+.map-card .leaflet-container {
+  border-radius: 12px;
+  width: 100%;
+  height: 220px;
+}
+
+/* Détails de l'itinéraire */
+.itinerary-details {
+  margin-top: 16px;
+  padding: 16px;
+  background: rgba(0, 98, 51, 0.2);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+}
+
+.itinerary-details h4 {
+  margin: 0 0 12px 0;
+  font-size: 16px;
+  color: #ffd700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.itinerary-summary {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.itinerary-summary p {
+  margin: 6px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.itinerary-summary strong {
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.itinerary-steps h5 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #ffd700;
+  font-weight: 600;
+}
+
+.itinerary-step {
+  margin: 8px 0;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  border-left: 3px solid #ffd700;
+}
+
+.itinerary-step.travel {
+  border-left-color: #0066CC;
+  background: rgba(0, 102, 204, 0.1);
+}
+
+.itinerary-step.visit {
+  border-left-color: #c1272d;
+  background: rgba(193, 39, 45, 0.1);
+}
+
+.itinerary-step p {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.itinerary-step small {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+}
+
+/* CAN 2025 Stadium markers */
+.stadium-marker {
+  background: #c1272d;
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer branding */
+.can-footer {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 10;
+  font-size: 11px;
+  color: rgba(255, 215, 0, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.can-footer::before {
+  content: "🇲🇦";
+  font-size: 16px;
+}
+
+/* Quick action buttons for CAN 2025 */
+.quick-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.quick-action-btn {
+  background: rgba(0, 98, 51, 0.3);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  background: rgba(0, 98, 51, 0.5);
+  border-color: #ffd700;
+}
+
+/* Stadium info card */
+.stadium-info {
+  background: linear-gradient(135deg, rgba(0, 98, 51, 0.8), rgba(0, 77, 37, 0.8));
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.stadium-info h4 {
+  margin: 0 0 8px;
+  color: #ffd700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stadium-info h4::before {
+  content: "🏟️";
+}
+
+.stadium-info p {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #e0e0e0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-title {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  
+  .can-badge {
+    font-size: 10px;
+    padding: 6px 16px;
+  }
+  
+  .travel-ui {
+    grid-template-columns: 1fr;
+  }
+  
+  .right-column {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

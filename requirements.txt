@@ -1,0 +1,46 @@
+fastapi>=0.95
+uvicorn>=0.22
+streamlit>=1.25
+requests>=2.28
+python-multipart>=0.0.6
+pydantic>=1.10
+pytest>=7.0
+Pillow>=9.0
+torch>=2.0.0
+torchvision>=0.15.0
+git+https://github.com/openai/CLIP.git
+sentence-transformers>=2.2.2
+scikit-learn>=1.2
+openai>=1.0.0
+fastapi>=0.95
+uvicorn>=0.22
+streamlit>=1.25
+requests>=2.28
+python-multipart>=0.0.6
+pydantic>=1.10
+pytest>=7.0
+Pillow>=9.0
+
+# ML Dependencies (install separately if needed for vision)
+# torch>=2.0.0
+# torchvision>=0.15.0
+# git+https://github.com/openai/CLIP.git
+# sentence-transformers>=2.2.2
+
+scikit-learn>=1.2
+openai>=1.0.0
+
+# TTS Dependencies (lightweight - no GPU required)
+gTTS>=2.3.0
+pyttsx3>=2.90
+# TTS>=0.22.0  # Heavy Coqui TTS - optional
+
+# STT Dependencies (lightweight alternative)
+SpeechRecognition>=3.10.0
+# openai-whisper>=20231117  # Requires PyTorch - optional
+
+# Audio processing
+pydub>=0.25.1
+streamlit-folium>=0.13.0
+folium>=0.14.0folium
+streamlit-folium
